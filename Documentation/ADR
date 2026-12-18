@@ -1,14 +1,39 @@
 ADR-01
-Support both online and in person tutoring sessions
-Online sessions only; online and in person sessions
-Supporting both gives students more flexibility, but requires handling two session formats
+
+Decision:
+Use a database constraint to prevent overlapping confirmed sessions for the same tutor.
+Options considered:
+Check for scheduling conflicts in the application.
+Use a database constraint to prevent overlapping confirmed sessions.
+Why this option (trade-off):
+Using a database constraint prevents overlapping sessions, even when two booking requests 
+happen at the same time. However, it requires additional database setup.
+Status:
+Accepted
+
 
 ADR-02
-Use in app mock notifications to inform students and tutors about new tutoring requests, request decisions ,confirmed sessions, and upcoming sessions
-In-app mock notifications; real email notifications
-In app mock notifications allow users to view important updates within the platform without requiring real email delivery. However, users will not receive actual email notifications outside the platform.
+Decision:
+Use in-app mock notifications to inform students and tutors about new tutoring requests, 
+request decisions, confirmed sessions, and upcoming sessions.
+Options considered:
+In-app mock notifications.
+Real email notifications.
+Why this option (trade-off):
+In-app mock notifications allow users to view important updates within the platform without 
+requiring real email delivery. However, users will not receive actual email notifications outside the platform.
+Status:
+Accepted
+
 
 ADR-03
-Confirm a session only after tutor acceptance and successful booking policy checks
-Confirm the session immediately after the student submits a request; confirm it after tutor acceptance and policy validation
-This prevents invalid bookings and scheduling conflicts, but adds steps before a session is confirmed
+Decision:
+Run the Background Worker in a separate container while sharing the same code base as the API Service.
+Options considered:
+Run background tasks inside the API Service.
+Run the Background Worker in a separate container.
+Why this option (trade-off):
+Running the worker separately prevents notification or reminder tasks from slowing down the API Service. 
+However, it requires managing an additional container.
+Status:
+Accepted
