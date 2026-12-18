@@ -1,7 +1,7 @@
 ADR-01
 
 Decision:
-Use a database constraint to prevent overlapping confirmed sessions for the same tutor.
+Check the tutors schedule before confirming a session to prevent overlapping confirmed sessions. 
 Options considered:
 Check for scheduling conflicts in the application.
 Use a database constraint to prevent overlapping confirmed sessions.
@@ -14,13 +14,13 @@ Accepted
 
 ADR-02
 Decision:
-Use in-app mock notifications to inform students and tutors about new tutoring requests, 
+Use in app mock notifications to inform students and tutors about new tutoring requests, 
 request decisions, confirmed sessions, and upcoming sessions.
 Options considered:
-In-app mock notifications.
+In app mock notifications.
 Real email notifications.
 Why this option (trade-off):
-In-app mock notifications allow users to view important updates within the platform without 
+In app mock notifications allow users to view important updates within the platform without 
 requiring real email delivery. However, users will not receive actual email notifications outside the platform.
 Status:
 Accepted
