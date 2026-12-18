@@ -1,13 +1,14 @@
 ADR-01
 
 Decision:
-Check the tutors schedule before confirming a session to prevent overlapping confirmed sessions. 
+Use a database constraint to prevent overlapping confirmed sessions for the same tutor 
 Options considered:
 Check for scheduling conflicts in the application.
 Use a database constraint to prevent overlapping confirmed sessions.
 Why this option (trade-off):
-Using a database constraint prevents overlapping sessions, even when two booking requests 
-happen at the same time. However, it requires additional database setup.
+Using a database constraint prevents overlapping sessions, even when two booking requests happen 
+at the same time. However, it requires additional database 
+setup. 
 Status:
 Accepted
 
